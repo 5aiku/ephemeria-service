@@ -1,23 +1,20 @@
 services:
   api:
-    build:
-      context: .
-      dockerfile: Dockerfile
+    build: .
     container_name: ephemeria-service
     restart: unless-stopped
-    # The application listens on 3000 inside the container. Change the host
-    # port without changing config.toml when 3000 is already in use.
     ports:
-      - "${EPHEMERIA_PORT:-8080}:3000"
-    configs:
-      - source: ephemeria_config
-        target: /app/config.toml
+      - "7525:3000"
     volumes:
+      - type: bind
+        source: ./config.toml
+        target: /app/config.toml
+        read_only: true
+        bind:
+          create_host_path: false
       - type: bind
         source: ./seasons
         target: /app/seasons
         read_only: true
-
-configs:
-  ephemeria_config:
-    file: ./config.toml
+        bind:
+          create_host_path: false
