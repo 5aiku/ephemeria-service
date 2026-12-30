@@ -1,18 +1,23 @@
-# Endpoints to be implemented in near future
+# HTTP API
 
-## GET /api/v1/server/manifest
+## GET /v1/server/manifest
 
-Returns information about the server and game instance in JSON format
+Returns the active season using the shared v1 ManifestResponse.
+[Example response](tests/fixtures/manifest-pack.json).
 
-```json
-{
-  "game\_version": "1.20.1",
-  "java\_version": "17",
-  "mods\_hash": "sha256:...",
-  "server\_ip": "mc.ephemeria.fun",
-  "server\_port": 25565
-}
-```
+Add a stable `season_id` to the season's `season.toml` to enable `seasonId`,
+`packRevision` and `files`. For Forge, `mod_loader = "forge"` selects the
+download path and `loader_version = "47.2.0"` specifies the profile version.
+Existing configurations without these additions retain the original response.
+
+At startup the service reads the top-level JAR files in the season's mods
+directory. Each file has a relative path, byte size and SHA-256. An empty
+array means no mods. The revision covers Minecraft, Java, loader path and
+version, and sorted file metadata. The legacy SHA-1 aggregate `modsHash`
+remains available. Publish the matching ZIP separately and restart the service
+after changing the season.
+
+# Planned endpoints
 
 ## GET /api/v1/server/status
 

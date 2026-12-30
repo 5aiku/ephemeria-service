@@ -1,16 +1,14 @@
 // SPDX-License-Identifier: Apache-2.0
 // Copyright (C) 2026 Alexander Galay <alexander.galay@proton.me>
 
-use crate::config::{Config, SeasonManifest};
+use crate::config::Config;
+use ephemeria_core::dto::ManifestResponse;
 use std::sync::Arc;
-use std::path::PathBuf;
 
 #[derive(Debug)]
 pub struct ServiceState {
     pub config: Config,
-    pub season_path: PathBuf,
-    pub season_manifest: SeasonManifest,
-    pub mods_hash: Option<String>,
+    pub manifest: ManifestResponse,
 }
 
 pub type SharedState = Arc<ServiceState>;

@@ -1,0 +1,25 @@
+{
+  "seasonName": "Тестовый сезон",
+  "seasonDescription": "Два мода",
+  "gameVersion": "1.20.1",
+  "javaVersion": "17",
+  "modLoader": "forge",
+  "modsHash": "547b31cdcc58873ea8dbb6cee93b262bb21da30c",
+  "serverIp": "mc.example.org",
+  "serverPort": 25565,
+  "seasonId": "forest",
+  "loaderVersion": "47.2.0",
+  "files": [
+    {
+      "path": "mods/a.jar",
+      "size": 5,
+      "sha256": "8ed3f6ad685b959ead7022518e1af76cd816f8e8ec7ccdda1ed4018e8f2223f8"
+    },
+    {
+      "path": "mods/b.jar",
+      "size": 4,
+      "sha256": "f44e64e75f3948e9f73f8dfa94721c4ce8cbb4f265c4790c702b2d41cfbf2753"
+    }
+  ],
+  "packRevision": "1f8d2819e36d21f3c383a64f2492e49b82e06cf75ca1212f2db6f7a9ab56bce9"
+}

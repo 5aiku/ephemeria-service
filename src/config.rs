@@ -181,6 +181,8 @@ impl RawConfig {
 
 #[derive(Debug, Deserialize)]
 pub struct SeasonManifest {
+    pub season_id: Option<String>,
+    pub loader_version: Option<String>,
     pub name: String,
     pub description: String,
     pub game_version: String,

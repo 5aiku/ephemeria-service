@@ -55,22 +55,10 @@ async fn bootstrap() -> Result<()> {
         );
     }
 
-    let season_manifest = load_season(&season_path)?;
-
-    let mods_path = season_path.join("mods");
-
-    let mods_hash = calculate_dir_hash(&mods_path)?;
-    if let Some(ref hash) = mods_hash {
-	info!("Mods hash calculated");
-	debug!("Mods hash: {}", hash);
-    }
-
-    let state: SharedState = Arc::new(ServiceState {
-        config,
-        season_path,
-        season_manifest,
-        mods_hash
-    });
+    let manifest = tokio::task::spawn_blocking(move || build_manifest(&season_path))
+        .await
+        .map_err(|error| ServiceError::Io(error.to_string()))??;
+    let state: SharedState = Arc::new(ServiceState { config, manifest });
 
     let port = state.config.api.port;
     let addr = format!("0.0.0.0:{}", port);
