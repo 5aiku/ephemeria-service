@@ -134,7 +134,7 @@ dependencies = [
 [[package]]
 name = "ephemeria-core"
 version = "0.1.0"
-source = "git+https://github.com/5aiku/ephemeria-core.git#f02491ddb99dd75ed8f1291c1e60543ec2dd57f4"
+source = "git+https://github.com/5aiku/ephemeria-core.git#3d329bb8be1b95181da1495b5a529c3cd1a00902"
 dependencies = [
  "serde",
 ]
